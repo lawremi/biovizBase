@@ -31,7 +31,9 @@ setMethod("mold", c("IRanges"), function(data){
 setMethod("mold", c("Seqinfo"), function(data){
   df <- .transformSeqinfo(data)
   df <- mold(df)  
-  df <- cbind(df, as.data.frame(data))
+  info <- as.data.frame(data)
+  info$seqnames <- NULL
+  df <- cbind(df, info)
   df
 })
 
