@@ -153,6 +153,7 @@ setMethod("mold", c("Views"), function(data){
 
 setMethod("mold", c("Rle"), function(data){
   df <- as.data.frame(data)
+  names(df) <- "value"
   df$x <- as.numeric(rownames(df))
   df$y <- 1
   df$row <- factor(df$y)
