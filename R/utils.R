@@ -136,6 +136,8 @@ setMethod("getGaps", "GRanges", function(obj, group.name = NULL, facets = NULL){
     if(!is.null(group.name)){
         if(!group.name %in% colnames(values(obj)))
             stop(group.name, " is not in obj")
+        if(!"stepping" %in% allvars.extra)
+            stop("stepping is not in obj")
         grl <- splitByFacets(obj, facets)
         grl <- endoapply(grl, function(dt){
             res <- split(dt, values(dt)[,group.name])
@@ -144,7 +146,7 @@ setMethod("getGaps", "GRanges", function(obj, group.name = NULL, facets = NULL){
             res.sub <- res[idx,]
             stds <- unlist(lapply(res.sub, function(x) as.character(strand(x))[1]))
             gps.sub <- gps[idx,]
-            dfs <- values(unlist(res.sub))[cumsum(elementNROWS(res.sub)),c(allvars.extra, "stepping"),
+            dfs <- values(unlist(res.sub))[cumsum(elementNROWS(res.sub)),allvars.extra,
                                            drop = FALSE]
 
             ir <- unlist(gps.sub)
